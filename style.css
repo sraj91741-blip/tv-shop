@@ -1,21 +1,305 @@
 
-/* =====================================
-   VISIONTECH OFFERS PAGE
-===================================== */
+/* =========================================
+   VISIONTECH - COMPLETE WEBSITE CSS
+   HTML + CSS + BOOTSTRAP
+========================================= */
 
-/* BRAND COLOR */
-.brand-color {
-    color: #f39c12;
+/* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-/* OFFERS PAGE BANNER */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #333;
+    background: #ffffff;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* COLORS */
+:root {
+    --primary: #172337;
+    --secondary: #f39c12;
+    --light: #f8f9fa;
+    --dark: #111c2e;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    background: #ffffff !important;
+    padding: 15px 0;
+    z-index: 9999;
+}
+
+.navbar-brand {
+    font-size: 25px;
+    color: var(--primary) !important;
+    letter-spacing: 1px;
+}
+
+.brand-color {
+    color: var(--secondary);
+}
+
+.navbar-nav .nav-link {
+    color: var(--primary) !important;
+    font-weight: 600;
+    margin-left: 12px;
+    transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--secondary) !important;
+}
+
+/* CSS MOBILE NAVBAR */
+.nav-toggle {
+    display: none;
+}
+
+.nav-toggle-label {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--primary);
+    margin-left: auto;
+}
+
+@media (max-width: 991px) {
+
+    .navbar .container {
+        position: relative;
+        flex-wrap: wrap;
+    }
+
+    .nav-toggle-label {
+        display: block;
+    }
+
+    .navbar-collapse {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background: #ffffff;
+        padding: 15px 20px;
+        box-shadow: 0 8px 15px rgba(0,0,0,0.12);
+        z-index: 10000;
+    }
+
+    .nav-toggle:checked ~ .navbar-collapse {
+        display: block;
+    }
+
+    .navbar-nav {
+        flex-direction: column;
+    }
+
+    .navbar-nav .nav-link {
+        padding: 12px 0;
+        margin-left: 0;
+        border-bottom: 1px solid #eeeeee;
+    }
+}
+
+/* =========================================
+   HOME PAGE HERO
+========================================= */
+
+.hero-section {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    color: white;
+    background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.55)),
+        url("https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=1600")
+        center/cover no-repeat;
+    padding: 80px 0;
+}
+
+.hero-section h1 {
+    font-size: 52px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.hero-section p {
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+.hero-section .btn {
+    background: var(--secondary);
+    color: var(--primary);
+    padding: 13px 30px;
+    font-weight: 700;
+    border: none;
+}
+
+.hero-section .btn:hover {
+    background: white;
+    color: var(--primary);
+}
+
+/* =========================================
+   COMMON SECTION HEADING
+========================================= */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading span {
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #777;
+    font-size: 16px;
+}
+
+/* =========================================
+   FEATURE SECTION
+========================================= */
+
+.features-section {
+    padding: 75px 0;
+    background: #ffffff;
+}
+
+.feature-card {
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    height: 100%;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+}
+
+.feature-card h4 {
+    color: var(--primary);
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+.feature-card p {
+    color: #777;
+    line-height: 1.7;
+}
+
+/* =========================================
+   PRODUCTS SECTION
+========================================= */
+
+.products-section {
+    padding: 75px 0;
+    background: var(--light);
+}
+
+.product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    height: 100%;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.product-content {
+    padding: 22px;
+}
+
+.product-content h4 {
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.product-content p {
+    color: #777;
+    line-height: 1.7;
+}
+
+.product-price {
+    color: #198754;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.product-btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 11px 25px;
+    border-radius: 5px;
+    margin-top: 12px;
+    transition: 0.3s;
+}
+
+.product-btn:hover {
+    background: var(--secondary);
+    color: var(--primary);
+}
+
+/* =========================================
+   OFFERS PAGE BANNER
+========================================= */
+
 .offers-banner {
     min-height: 350px;
     background:
-        linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.65)),
+        linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.65)),
         url("https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=1600")
         center/cover no-repeat;
-
     display: flex;
     align-items: center;
     justify-content: center;
@@ -35,33 +319,17 @@
     color: #eeeeee;
 }
 
-/* SECTION HEADING */
+/* =========================================
+   OFFERS SECTION
+========================================= */
+
 .offers-section {
     padding: 75px 0;
     background: #f8f9fa;
 }
 
-.section-heading {
+.offers-section .section-heading {
     margin-bottom: 45px;
-}
-
-.section-heading span {
-    color: #f39c12;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.section-heading h2 {
-    font-size: 34px;
-    font-weight: 800;
-    color: #172337;
-    margin: 12px 0;
-}
-
-.section-heading p {
-    color: #777;
-    font-size: 16px;
 }
 
 /* OFFER CARD */
@@ -70,13 +338,14 @@
     border-radius: 14px;
     overflow: hidden;
     height: 100%;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
 }
 
 .offer-card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
 }
 
 /* OFFER IMAGE */
@@ -118,14 +387,14 @@
 }
 
 .offer-category {
-    color: #f39c12;
+    color: var(--secondary);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 1.5px;
 }
 
 .offer-content h4 {
-    color: #172337;
+    color: var(--primary);
     font-size: 21px;
     font-weight: 700;
     margin: 12px 0;
@@ -162,7 +431,7 @@
 .offer-btn {
     display: block;
     width: 100%;
-    background: #172337;
+    background: var(--primary);
     color: white;
     padding: 12px;
     border-radius: 6px;
@@ -171,11 +440,11 @@
 }
 
 .offer-btn:hover {
-    background: #f39c12;
-    color: #172337;
+    background: var(--secondary);
+    color: var(--primary);
 }
 
-/* PROMOTION SECTION */
+/* OFFER PROMOTION */
 .offer-promo {
     padding: 65px 15px;
     background: linear-gradient(120deg, #172337, #245b85);
@@ -195,18 +464,224 @@
 }
 
 .offer-promo .btn {
-    color: #172337;
+    color: var(--primary);
     font-weight: 700;
     padding: 12px 28px;
     border-radius: 6px;
 }
 
 .offer-promo .btn:hover {
-    background: #f39c12;
+    background: var(--secondary);
     color: white;
 }
 
-/* FOOTER */
+/* =========================================
+   GALLERY SECTION
+========================================= */
+
+.gallery-section {
+    padding: 75px 0;
+    background: #ffffff;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 12px;
+    height: 250px;
+    margin-bottom: 24px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* =========================================
+   PAGE BANNER
+========================================= */
+
+.page-banner {
+    background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url("https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=1600")
+        center/cover no-repeat;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 50px 15px;
+}
+
+.page-banner h1 {
+    font-size: 42px;
+    font-weight: 800;
+}
+
+/* =========================================
+   ABOUT SECTION
+========================================= */
+
+.about-section {
+    padding: 75px 0;
+}
+
+.about-section img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.about-section h2 {
+    color: var(--primary);
+    font-size: 34px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.about-section p {
+    color: #666;
+    line-height: 1.9;
+}
+
+/* =========================================
+   CONTACT SECTION
+========================================= */
+
+.contact-section {
+    padding: 65px 0;
+    background: #f8f9fa;
+}
+
+.contact-box {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    height: 100%;
+}
+
+.contact-box h3 {
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.contact-box input,
+.contact-box textarea,
+.contact-box select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 16px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    outline: none;
+}
+
+.contact-box input:focus,
+.contact-box textarea:focus,
+.contact-box select:focus {
+    border-color: var(--secondary);
+}
+
+.contact-box textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.contact-box button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.contact-box button:hover {
+    background: var(--secondary);
+    color: var(--primary);
+}
+
+/* =========================================
+   LOGIN AND SIGNUP
+========================================= */
+
+.auth-section {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 15px;
+    background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+        url("https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=1600")
+        center/cover no-repeat;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.auth-box h2 {
+    color: var(--primary);
+    text-align: center;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 17px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    outline: none;
+}
+
+.auth-box input:focus {
+    border-color: var(--secondary);
+}
+
+.auth-box button {
+    width: 100%;
+    padding: 13px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.auth-box button:hover {
+    background: var(--secondary);
+    color: var(--primary);
+}
+
+.auth-box p {
+    text-align: center;
+    margin-top: 18px;
+    color: #666;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
 .footer-section {
     background: #111c2e;
     color: #ffffff;
@@ -240,7 +715,7 @@
 }
 
 .footer-links a:hover {
-    color: #f39c12;
+    color: var(--secondary);
     padding-left: 5px;
 }
 
@@ -249,8 +724,46 @@
     margin-top: 30px;
 }
 
-/* TABLET RESPONSIVE */
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-section h1,
+.hero-section p,
+.hero-section .btn,
+.section-heading,
+.offer-card,
+.product-card,
+.feature-card {
+    animation: fadeUp 0.8s ease both;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
 @media (max-width: 991px) {
+
+    .hero-section {
+        min-height: 500px;
+    }
+
+    .hero-section h1 {
+        font-size: 40px;
+    }
+
     .offers-banner h1 {
         font-size: 36px;
     }
@@ -262,10 +775,47 @@
     .offer-image {
         height: 210px;
     }
+
+    .page-banner h1 {
+        font-size: 34px;
+    }
 }
 
-/* MOBILE RESPONSIVE */
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
 @media (max-width: 576px) {
+
+    .navbar-brand {
+        font-size: 21px;
+    }
+
+    .hero-section {
+        min-height: 430px;
+        padding: 55px 15px;
+        text-align: center;
+    }
+
+    .hero-section h1 {
+        font-size: 30px;
+    }
+
+    .hero-section p {
+        font-size: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .features-section,
+    .products-section,
+    .gallery-section,
+    .about-section {
+        padding: 50px 0;
+    }
+
     .offers-banner {
         min-height: 280px;
         padding: 55px 15px;
@@ -281,14 +831,6 @@
 
     .offers-section {
         padding: 50px 0;
-    }
-
-    .section-heading h2 {
-        font-size: 25px;
-    }
-
-    .section-heading p {
-        font-size: 14px;
     }
 
     .offer-image {
@@ -316,6 +858,66 @@
     }
 
     .offer-promo p {
+        font-size: 14px;
+    }
+
+    .page-banner {
+        min-height: 230px;
+    }
+
+    .page-banner h1 {
+        font-size: 28px;
+    }
+
+    .contact-section {
+        padding: 45px 0;
+    }
+
+    .contact-box {
+        padding: 22px;
+    }
+
+    .auth-box {
+        padding: 25px 20px;
+    }
+
+    .gallery-item {
+        height: 220px;
+    }
+
+    .footer-section {
+        padding: 40px 0 20px;
+        text-align: center;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 375px) {
+
+    .hero-section h1 {
+        font-size: 26px;
+    }
+
+    .offers-banner h1 {
+        font-size: 25px;
+    }
+
+    .section-heading h2 {
+        font-size: 22px;
+    }
+
+    .offer-content {
+        padding: 17px;
+    }
+
+    .new-price {
+        font-size: 19px;
+    }
+
+    .old-price {
         font-size: 14px;
     }
 }
